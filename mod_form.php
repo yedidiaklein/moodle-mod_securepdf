@@ -73,9 +73,14 @@ class mod_securepdf_mod_form extends moodleform_mod {
 
         $mform->addElement('filemanager', 'uploaded', get_string('selectfiles'), null, $filemanageroptions);
 
-        // Add a checkbox to allow the user to select if they want to show all slides in a single page.
-        $mform->addElement('checkbox', 'onepageview', get_string('showall', 'securepdf'));
+        // How the pages are shown: the site default, or forced for this activity.
+        $mform->addElement('select', 'onepageview', get_string('viewmode', 'securepdf'), [
+            0 => get_string('viewmode_sitedefault', 'securepdf'),
+            2 => get_string('viewmode_pagebypage', 'securepdf'),
+            1 => get_string('viewmode_allpages', 'securepdf'),
+        ]);
         $mform->setDefault('onepageview', 0);
+        $mform->addHelpButton('onepageview', 'viewmode', 'securepdf');
 
         // Add a checkbox to allow downloading the file.
         // Only offered when the administrator allows downloads site-wide (default: off).

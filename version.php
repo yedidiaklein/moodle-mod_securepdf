@@ -27,7 +27,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version  = 2026112200;
+$plugin->version  = 2026121800;
 $plugin->requires = 2016052301;
 $plugin->component = 'mod_securepdf';
 $plugin->maturity = MATURITY_STABLE;

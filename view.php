@@ -56,8 +56,12 @@ if (!securepdf::check_imagick()) {
 // Check if we want all pages in one long page.
 // Get data from securepdf table.
 $securepdfdata = $DB->get_record('securepdf', ['id' => $securepdf->get_instance()->id], '*', MUST_EXIST);
-$onepageview = $securepdfdata->onepageview;
-if ($onepageview) {
+// 0 = site default (admin setting), 1 = all pages in one long page, 2 = page by page.
+$onepageview = (int) $securepdfdata->onepageview;
+if ($onepageview === 0) {
+    $onepageview = ((int) get_config('securepdf', 'defaultviewmode') === 1) ? 1 : 2;
+}
+if ($onepageview === 1) {
     echo $OUTPUT->header();
 
     // Check if we have to provide a download link of pdf.

@@ -111,16 +111,9 @@ class securepdf {
         $add->intro = $formdata->intro;
         $add->introformat = $formdata->introformat;
         $add->fileid = 1;
-        if (isset($formdata->onepageview)) {
-            $add->onepageview = 1;
-        } else {
-            $add->onepageview = 0;
-        }
-        if (isset($formdata->allowdownload)) {
-            $add->allowdownload = 1;
-        } else {
-            $add->allowdownload = 0;
-        }
+        // 0 = site default, 1 = all pages in one long page, 2 = page by page.
+        $add->onepageview = in_array((int) ($formdata->onepageview ?? 0), [0, 1, 2], true) ? (int) $formdata->onepageview : 0;
+        $add->allowdownload = !empty($formdata->allowdownload) ? 1 : 0;
 
         $returnid = $DB->insert_record('securepdf', $add);
         $this->instance = $DB->get_record(
@@ -201,16 +194,9 @@ class securepdf {
         $update->intro = $formdata->intro;
         $update->introformat = $formdata->introformat;
         $update->file = 1;
-        if (isset($formdata->onepageview)) {
-            $update->onepageview = 1;
-        } else {
-            $update->onepageview = 0;
-        }
-        if (isset($formdata->allowdownload)) {
-            $update->allowdownload = 1;
-        } else {
-            $update->allowdownload = 0;
-        }
+        // 0 = site default, 1 = all pages in one long page, 2 = page by page.
+        $update->onepageview = in_array((int) ($formdata->onepageview ?? 0), [0, 1, 2], true) ? (int) $formdata->onepageview : 0;
+        $update->allowdownload = !empty($formdata->allowdownload) ? 1 : 0;
 
         $result = $DB->update_record('securepdf', $update);
         $this->instance = $DB->get_record(

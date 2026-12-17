@@ -51,6 +51,16 @@ if ($ADMIN->fulltree) {
             0
         )
     );
+    // Default way of showing the pages (an activity can override it).
+    $settings->add(
+        new admin_setting_configselect(
+            'securepdf/defaultviewmode',
+            get_string('defaultviewmode', 'securepdf'),
+            get_string('defaultviewmode_explain', 'securepdf'),
+            2,
+            [2 => get_string('viewmode_pagebypage', 'securepdf'), 1 => get_string('viewmode_allpages', 'securepdf')]
+        )
+    );
     // Add username to image.
     $settings->add(
         new admin_setting_configcheckbox(

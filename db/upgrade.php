@@ -70,6 +70,13 @@ function xmldb_securepdf_upgrade($oldversion) {
         upgrade_mod_savepoint(true, 2025070500, 'securepdf');
     }
 
+    if ($oldversion < 2026121800) {
+        // The "one page" flag became a three way choice: 0 = site default, 1 = all pages, 2 = page by page.
+        // Activities that were page by page (0) keep doing so.
+        $DB->set_field('securepdf', 'onepageview', 2, ['onepageview' => 0]);
+        upgrade_mod_savepoint(true, 2026121800, 'securepdf');
+    }
+
     // Final return of upgrade result (true, all went good) to Moodle.
     return true;
 }
