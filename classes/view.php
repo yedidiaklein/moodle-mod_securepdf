@@ -100,7 +100,9 @@ class view {
             $im->setImageFormat('jpeg');
             // read_into_imagick() forces the wand format to PDF: without this getImageBlob() returns PDF bytes.
             $im->setFormat('jpeg');
-            $im->setImageAlphaChannel(\Imagick::VIRTUALPIXELMETHOD_WHITE);
+            // Transparent pages (e.g. Google Docs exports) must be flattened onto white, or they turn black.
+            $im->setImageBackgroundColor('white');
+            $im->setImageAlphaChannel(\Imagick::ALPHACHANNEL_REMOVE);
             $img = $im->getImageBlob();
             $base64 = base64_encode($img);
             // Cache the image.
