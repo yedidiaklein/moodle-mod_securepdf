@@ -61,7 +61,7 @@ if ($onepageview) {
     echo $OUTPUT->header();
 
     // Check if we have to provide a download link of pdf.
-    if ($securepdfdata->allowdownload) {
+    if ($securepdfdata->allowdownload && get_config('securepdf', 'allowdownloads')) {
         $downloadurl = $CFG->wwwroot . '/mod/securepdf/download.php?id=' . $id;
         // Create PDF icon using FontAwesome.
         $icon = '<i class="fa fa-file-pdf-o" aria-hidden="true" style="font-size: 36px;"></i>';
@@ -176,7 +176,7 @@ if ($onepageview) {
     echo $OUTPUT->header();
 
     // Check if we have to provide a download link of pdf.
-    if ($securepdfdata->allowdownload) {
+    if ($securepdfdata->allowdownload && get_config('securepdf', 'allowdownloads')) {
         $downloadurl = $CFG->wwwroot . '/mod/securepdf/download.php?id=' . $id;
         // Create PDF icon using FontAwesome.
         $icon = '<i class="fa fa-file-pdf-o" aria-hidden="true" style="font-size: 36px;"></i>';

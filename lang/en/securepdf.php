@@ -26,6 +26,8 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['addsiteaddress'] = 'Add site name to image';
 $string['addsiteaddress_explain'] = 'Add site name to each image of the PDF';
+$string['allowdownloads'] = 'Allow downloading the original PDF';
+$string['allowdownloads_explain'] = 'When off (default), no activity shows the download link and the original PDF cannot be downloaded. When on, teachers can allow it per activity.';
 $string['addusername'] = 'Add username to each image';
 $string['addusername_explain'] = 'Add username to each image of the PDF';
 $string['allowdownload'] = 'Allow download original PDF to students';

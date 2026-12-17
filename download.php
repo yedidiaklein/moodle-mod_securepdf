@@ -34,7 +34,7 @@ require_login($course, true, $cm);
 require_capability('mod/securepdf:view', $context);
 $securepdfdata = $DB->get_record('securepdf', ['id' => $cm->instance], '*', MUST_EXIST);
 
-if (!$securepdfdata->allowdownload) {
+if (!$securepdfdata->allowdownload || !get_config('securepdf', 'allowdownloads')) {
     throw new moodle_exception('notallowedtodownload', 'securepdf');
 }
 $fs = get_file_storage();

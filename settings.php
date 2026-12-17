@@ -42,6 +42,15 @@ if ($ADMIN->fulltree) {
             PARAM_INT
         )
     );
+    // Site-wide switch for the "download original PDF" link (off by default).
+    $settings->add(
+        new admin_setting_configcheckbox(
+            'securepdf/allowdownloads',
+            get_string('allowdownloads', 'securepdf'),
+            get_string('allowdownloads_explain', 'securepdf'),
+            0
+        )
+    );
     // Add username to image.
     $settings->add(
         new admin_setting_configcheckbox(

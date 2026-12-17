@@ -26,6 +26,8 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['addsiteaddress'] = 'הוספת שם האתר לכל תמונה';
 $string['addsiteaddress_explain'] = 'הוספת כתובת אתר לכל תמונה מתוך ה-PDF';
+$string['allowdownloads'] = 'לאפשר הורדת קובץ ה-PDF המקורי';
+$string['allowdownloads_explain'] = 'כשהאפשרות כבויה (ברירת מחדל) אף פעילות לא מציגה קישור הורדה ולא ניתן להוריד את ה-PDF המקורי. כשהיא מופעלת, מורים יכולים לאפשר זאת בכל פעילות.';
 $string['addusername'] = 'הוספת שם משתמש לכל תמונה';
 $string['addusername_explain'] = 'הוספת שם משתמש לכל תמונה מתוך ה-PDF';
 $string['allowdownload'] = 'אפשר הורדת PDF המקורי לתלמידים';
