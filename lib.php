@@ -71,7 +71,7 @@ function securepdf_supports($feature) {
  */
 function securepdf_add_instance(
     stdClass $data,
-    mod_securepdf_mod_form $form = null
+    ?mod_securepdf_mod_form $form = null
 ) {
     require_once(dirname(__FILE__) . '/locallib.php');
 
@@ -99,7 +99,7 @@ function securepdf_add_instance(
  */
 function securepdf_update_instance(
     stdClass $data,
-    mod_securepdf_mod_form $form = null
+    ?mod_securepdf_mod_form $form = null
 ) {
     require_once(dirname(__FILE__) . '/locallib.php');
 

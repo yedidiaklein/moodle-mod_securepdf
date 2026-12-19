@@ -18,8 +18,6 @@ namespace mod_securepdf;
 
 use mod_securepdf\task\create_cache;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Tests of the task that creates the page cache.
  *

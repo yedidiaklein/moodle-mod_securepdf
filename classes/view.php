@@ -98,7 +98,7 @@ class view {
         if ($page >= 0) {
             $im->setIteratorIndex($page);
             $im->setImageFormat('jpeg');
-            // read_into_imagick() forces the wand format to PDF: without this getImageBlob() returns PDF bytes.
+            // The read_into_imagick() call forces the wand format to PDF: without this getImageBlob() returns PDF bytes.
             $im->setFormat('jpeg');
             // Transparent pages (e.g. Google Docs exports) must be flattened onto white, or they turn black.
             $im->setImageBackgroundColor('white');
