@@ -66,7 +66,7 @@ function securepdf_supports($feature) {
  * Adds a securepdf instance
  *
  * @param stdClass $data
- * @param mod_securepdf_mod_form $form
+ * @param mod_securepdf_mod_form|null $form
  * @return int The instance id of the new securepdf instance
  */
 function securepdf_add_instance(
@@ -94,7 +94,7 @@ function securepdf_add_instance(
  * will update an existing instance with new data.
  *
  * @param stdClass $data
- * @param mod_securepdf_mod_form $form
+ * @param mod_securepdf_mod_form|null $form
  * @return boolean
  */
 function securepdf_update_instance(
