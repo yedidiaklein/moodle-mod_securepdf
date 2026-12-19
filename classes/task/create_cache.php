@@ -41,8 +41,18 @@ class create_cache extends \core\task\adhoc_task {
         $moduleid = $data->moduleid;
         // Init cache object.
         $cache = \cache::make('mod_securepdf', 'pages');
-        // Read Module file.
-        $context = \context_module::instance($moduleid);
+        // Read Module file. The activity may have been deleted since the task was queued (it then has no context):
+        // there is nothing to cache, and failing would make Moodle retry the task for ever.
+        $context = \context_module::instance($moduleid, IGNORE_MISSING);
+        if (!$context) {
+            mtrace('[mod_securepdf] Module ' . $moduleid . ' no longer exists, nothing to cache.');
+            return;
+        }
+        $cm = get_coursemodule_from_id('securepdf', $moduleid, 0, false, IGNORE_MISSING);
+        if (!$cm || !empty($cm->deletioninprogress)) {
+            mtrace('[mod_securepdf] Module ' . $moduleid . ' is being deleted, nothing to cache.');
+            return;
+        }
         $fs = get_file_storage();
         $files = $fs->get_area_files($context->id, 'mod_securepdf', 'content', 0, 'sortorder', false);
         $content = null;
